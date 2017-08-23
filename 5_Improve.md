@@ -9,7 +9,7 @@
 <a name="5"></a>
 # 5 功能使用
 
-**UEasyStreaming** 是整个 SDK 的核心类，是所有调用接口的承载者，以下介绍的所有功能都在其中进行。
+**CameraServer** 是整个 SDK 的核心类，是所有调用接口的承载者，以下介绍的所有功能都在其中进行。
 
 <a name="5.1"></a>
 ## 5.1 状态获取
@@ -120,9 +120,36 @@ typedef CMSampleBufferRef (^CameraData)(CMSampleBufferRef buffer);
 ### 5.5.2 关闭滤镜
 <code>[[CameraServer server] closeFilter]</code>
 
+### 5.5.3 环境特效
+特效滤镜使用了demo中的(res)资源文件，使用方方法：
+```
+UCloudGPUImagePhotoFilter *photoFilter = [[UCloudGPUImagePhotoFilter alloc]initWithImage:[UIImage imageNamed:@"2_sweety"]];  
+```
+然后加入滤镜组中即可使用。  
 
-<a name="5.4"></a>
+| 滤镜效果    |     资源                |
+| ---        | ---                      |
+| 健康       | 1_health.png           |
+| 甜美 |  2_sweety.png    |
+| 复古    | 3_sepia.png |
+| 蓝调 | 4_blue.png |
+| 怀旧 | 5_amatorka.png |
+| 通话 | 6\_fairy_tale.png |
+| 夏日清新 | s\_1.png至s_12.png |
+
+
+<a name="5.6"></a>
 ## 5.6 日志获取
+- 日志等级
+
+| 状态枚举    | 描述                     |
+| ---        | ---                      |
+| UCDLiveLogLevelOff       | off           |
+| UCDLiveLogLevelError |  error    |
+| UCDLiveLogLevelWarning    | warn |
+| UCDLiveLogLevelInfo | info |
+| UCDLiveLogLevelDebug | debu |
+| UCDLiveLogLevelVerbose | verbose |
 - enableLogFile: 是否开启日志文件，默认开启
 - logFiles: 所有日志文件名
 - logsDirectory: 日志文件路径
