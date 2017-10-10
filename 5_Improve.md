@@ -148,11 +148,11 @@ UCloudGPUImagePhotoFilter *photoFilter = [[UCloudGPUImagePhotoFilter alloc]initW
 | UCDLiveLogLevelError |  error    |
 | UCDLiveLogLevelWarning    | warn |
 | UCDLiveLogLevelInfo | info |
-| UCDLiveLogLevelDebug | debu |
+| UCDLiveLogLevelDebug | debug |
 | UCDLiveLogLevelVerbose | verbose |
 - enableLogFile: 是否开启日志文件，默认开启
 - logFiles: 所有日志文件名
-- logsDirectory: 日志文件路径
+- logsDirectory: 日志文件路径，默认Documents/Logs/UCloud/ULive/
 - lastLogFilePath: 最近的日志文件路径
 - lastLogFileName: 最近的日志文件名
 - logFileSize: 每个日志文件的大小，每个日志文件如若达到该大小将会进行一次压缩保存，减少沙盒使用量，默认1M

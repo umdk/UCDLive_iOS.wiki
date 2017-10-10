@@ -127,6 +127,8 @@ demo中的推流地址仅供测试使用，如需更换推流域名地址，请[
 //#define PlayDomain(id) [NSString stringWithFormat:@"http://vlive3.hls.cdn.ucloud.com.cn/ucloud/%@/playlist.m3u8", id];
 ```
 
+相关配置详见[https://docs.ucloud.cn/storage_cdn/ucdn/live\_stream](https://docs.ucloud.cn/storage_cdn/ucdn/live_stream)
+
 <a name="4.2.3"></a>
 #### 4.2.3 启动推流及状态回调处理
 
