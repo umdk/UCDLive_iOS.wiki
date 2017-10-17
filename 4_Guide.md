@@ -41,6 +41,9 @@ git clone https://github.com/umdk/UCDLive_iOS.git --depth 1
 - lib/Recorder : 推流静态库和相关头文件
 - lib/libyuv* : libyuv库（需要连麦方案时才需接入）
 - lib/Agora : 声网SDK（需要连麦方案时才需接入）  
+- lib/FaceUnity faceunity SDK(包含相应的库和头文件)
+- lib/FUAPIDemoBar.framework(动态贴纸类型选择动态库)
+
 
 <a name="4.1"></a>
 ### 4.1 基础集成
@@ -598,12 +601,36 @@ UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发�
         [vMixer[i]  clearVideoOfLayer:1];
     }
 
-    
-<a name="4.4"></a>
-### 4.4 播放器接入
 
+<a name="4.4"></a>
+### 4.4 faceunity 集成方案
 <a name="4.4.1"></a>
-#### 4.4.1 引入静态库
+#### 4.4.1 引入faceunity SDK
+把lib 文件夹下 Faceunity和 FUAPIDemoBar.framework拖入 Xcode 工程中,并确保  
+`Framework Search Paths`,`Header Search paths`,`Library Search Paths`相关的路径配置正确
+
+<a name="4.4.2"></a>
+#### 4.4.2 依赖库说明
+
+添加faceunity所需系统依赖库:  
+
+| framework              |
+| ---------------------- |
+| Accelerate.framework    |
+
+
+<a name="4.4.3"></a>
+#### 4.4.3 代码集成
+
+将FaceUnity文件夹导入至工程中，
+
+##### 4.4.3.1 faceunity SDK 鉴权文件
+authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@ucloud.cn](mailto:sdk_spt@ucloud.cn)或联系客服、客户经理索取。
+  
+<a name="4.5"></a>
+### 4.5 播放器接入
+<a name="4.5.1"></a>
+#### 4.5.1 引入静态库
 
 播放器包含ffmpeg库，已知在含有ffmpeg的第三方库情况下无法正常运行,可以尝试在编译选项**Other linker Flags**中加入**-force_load**来解决冲突，但不推荐使用。Player文件夹放置的是直播云播放器库，（如果已经有播放器库，可以不添加，自行配置播放器）将Player直接拉进Xcode工程目录中
 
