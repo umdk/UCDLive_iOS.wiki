@@ -668,7 +668,7 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     [self loadFilter];
 }
 
-######实现demo bar
+###### 实现demo bar
 - (void)setDemoBar:(FUAPIDemoBar *)demoBar
 {
     _demoBar = demoBar;
@@ -724,7 +724,7 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     
     NSLog(@"faceunity: load item");
 }
-######加载滤镜
+###### 加载滤镜
 - (void)loadFilter
 {
     
