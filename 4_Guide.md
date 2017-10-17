@@ -603,7 +603,7 @@ UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发�
 
 
 <a name="4.4"></a>
-### 4.4 faceunity 集成方案
+### 4.4 faceunity集成
 <a name="4.4.1"></a>
 #### 4.4.1 引入faceunity SDK
 把lib 文件夹下 Faceunity和 FUAPIDemoBar.framework拖入 Xcode 工程中,并确保  
@@ -668,7 +668,7 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     [self loadFilter];
 }
 
-###### 实现demo bar
+// 实现demo bar
 - (void)setDemoBar:(FUAPIDemoBar *)demoBar
 {
     _demoBar = demoBar;
@@ -695,7 +695,7 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     _demoBar.delegate = self;
 }
 
-######加载动态贴纸道具
+// 加载动态贴纸道具
 - (void)loadItem
 {
     if ([_demoBar.selectedItem isEqual: @"noitem"] || _demoBar.selectedItem == nil)
@@ -724,7 +724,7 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     
     NSLog(@"faceunity: load item");
 }
-###### 加载滤镜
+// 加载滤镜
 - (void)loadFilter
 {
     
