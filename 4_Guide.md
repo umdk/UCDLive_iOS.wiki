@@ -14,7 +14,7 @@
         - step 1: [引入相关库文件](#4.3.1)
         - step 2: [依赖库说明](#4.3.2)
         - step 3: [代码集成](#4.3.3)
-    - 4.4 [faceunity集成方案](#4.4)
+    - 4.4 [faceunity集成](#4.4)
         - step 1: [引入相关库文件](#4.4.1)
         - step 2: [依赖库说明](#4.4.2)
         - step 3: [代码集成](#4.4.3)
@@ -668,6 +668,72 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
     [self loadFilter];
 }
 
+######实现demo bar
+- (void)setDemoBar:(FUAPIDemoBar *)demoBar
+{
+    _demoBar = demoBar;
+    _demoBar.itemsDataSource = @[@"noitem", @"tiara", @"item0208", @"YellowEar", @"PrincessCrown", @"Mood" , @"Deer" , @"BeagleDog", @"item0501", @"item0210",  @"HappyRabbi", @"item0204", @"hartshorn", @"ColorCrown"];
+    _demoBar.selectedItem = _demoBar.itemsDataSource[1];
+    
+    _demoBar.filtersDataSource = @[@"nature", @"delta", @"electric", @"slowlived", @"tokyo", @"warm"];
+    _demoBar.selectedFilter = _demoBar.filtersDataSource[0];
+    
+    _demoBar.selectedBlur = 6;
+    
+    _demoBar.beautyLevel = 0.2;
+    
+    _demoBar.thinningLevel = 1.0;
+    
+    _demoBar.enlargingLevel = 0.5;
+    
+    _demoBar.faceShapeLevel = 0.5;
+    
+    _demoBar.faceShape = 3;
+    
+    _demoBar.redLevel = 0.5;
+    
+    _demoBar.delegate = self;
+}
+
+######加载动态贴纸道具
+- (void)loadItem
+{
+    if ([_demoBar.selectedItem isEqual: @"noitem"] || _demoBar.selectedItem == nil)
+    {
+        if (items[0] != 0) {
+            NSLog(@"faceunity: destroy item");
+            [FURenderer destroyItem:items[0]];
+        }
+        items[0] = 0;
+        return;
+    }
+    
+    int size = 0;
+    
+    // 先创建再释放可以有效缓解切换道具卡顿问题
+    void *data = [self mmap_bundle:[_demoBar.selectedItem stringByAppendingString:@".bundle"] psize:&size];
+    
+    int itemHandle = [FURenderer createItemFromPackage:data size:size];
+    
+    if (items[0] != 0) {
+        NSLog(@"faceunity: destroy item");
+        [FURenderer destroyItem:items[0]];
+    }
+    
+    items[0] = itemHandle;
+    
+    NSLog(@"faceunity: load item");
+}
+######加载滤镜
+- (void)loadFilter
+{
+    
+    int size = 0;
+    
+    void *data = [self mmap_bundle:@"face_beautification.bundle" psize:&size];
+    
+    items[1] = [FURenderer createItemFromPackage:data size:size];
+}
 ```
 ##### 4.4.3.4 faceunity动态贴纸渲染
 ```
