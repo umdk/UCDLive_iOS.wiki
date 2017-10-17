@@ -636,6 +636,84 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
 #include <sys/stat.h>
 #import "authpack.h"
 ```
+##### 4.4.3.3 初始化faceunity
+```
+ typeof(self) __weak weakself = self;
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+         [weakself initFaceunity];
+    });
+
+- (void)initFaceunity
+{
+#warning faceunity全局只需要初始化一次
+    
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        
+        int size = 0;
+        
+        void *v3 = [self mmap_bundle:@"v3.bundle" psize:&size];
+        
+#warning 这里新增了一个参数shouldCreateContext，设为YES的话，不用在外部设置context操作，我们会在内部创建并持有一个context。如果设置为YES,则需要调用FURenderer.h中的接口，不能再调用funama.h中的接口。
+        
+        [[FURenderer shareRenderer] setupWithData:v3 ardata:NULL authPackage:&g_auth_package authSize:sizeof(g_auth_package) shouldCreateContext:YES];
+        
+    });
+    
+#warning 开启多脸识别（最高可设为8，不过考虑到性能问题建议设为4以内）
+    
+    [FURenderer setMaxFaces:4];
+    
+    [self loadItem];
+    [self loadFilter];
+}
+
+```
+##### 4.4.3.4 faceunity动态贴纸渲染
+```
+  _ucdLiveEngine.videoProcessing = ^(CVPixelBufferRef pixelBuffer, CMTime timeInfo)
+    {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if ([UIApplication sharedApplication].applicationState != UIApplicationStateActive) {
+                return;
+            }
+        });
+        
+        if (!bInitFrontFlag) {
+            
+            weakself.kit.selfInFront = weakself.kit.selfInFront;
+            bInitFrontFlag = YES;
+        }
+        
+        
+        //人脸跟踪
+        int curTrack = [FURenderer isTracking];      
+        #warning 如果需开启手势检测，请打开下方的注释
+        
+         if (items[2] == 0) {
+            [weakself loadHeart];
+         }
+        
+        /*设置美颜效果（滤镜、磨皮、美白、瘦脸、大眼....）*/
+        [FURenderer itemSetParam:items[1] withName:@"cheek_thinning" value:@(self.demoBar.thinningLevel)]; //瘦脸
+        [FURenderer itemSetParam:items[1] withName:@"eye_enlarging" value:@(self.demoBar.enlargingLevel)]; //大眼
+        [FURenderer itemSetParam:items[1] withName:@"color_level" value:@(self.demoBar.beautyLevel)]; //美白
+        [FURenderer itemSetParam:items[1] withName:@"filter_name" value:_demoBar.selectedFilter]; //滤镜
+        [FURenderer itemSetParam:items[1] withName:@"blur_level" value:@(self.demoBar.selectedBlur)]; //磨皮
+        [FURenderer itemSetParam:items[1] withName:@"face_shape" value:@(self.demoBar.faceShape)]; //瘦脸类型
+        [FURenderer itemSetParam:items[1] withName:@"face_shape_level" value:@(self.demoBar.faceShapeLevel)]; //瘦脸等级
+        [FURenderer itemSetParam:items[1] withName:@"red_level" value:@(self.demoBar.redLevel)]; //红润
+        
+        //Faceunity核心接口，将道具及美颜效果作用到图像中，执行完此函数pixelBuffer即包含美颜及贴纸效果
+        
+        [[FURenderer shareRenderer] renderPixelBuffer:pixelBuffer withFrameId:frameID items:items itemCount:3 flipx:YES];//flipx 参数设为YES可以使道具做水平方向的镜像翻转
+        frameID += 1;
+        
+#warning 执行完上一步骤，即可将pixelBuffer绘制到屏幕上或推流到服务器进行直播
+        //本地显示视频图像
+        
+     };
+```
 <a name="4.5"></a>
 ### 4.5 播放器接入
 <a name="4.5.1"></a>
