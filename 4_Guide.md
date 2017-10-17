@@ -626,7 +626,16 @@ UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发�
 
 ##### 4.4.3.1 faceunity SDK 鉴权文件
 authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@ucloud.cn](mailto:sdk_spt@ucloud.cn)或联系客服、客户经理索取。
-  
+
+<a name="4.4.3.2"></a>
+##### 4.4.3.2 引入头文件
+```
+#import <FUAPIDemoBar/FUAPIDemoBar.h>
+#import "FURenderer.h"
+#include <sys/mman.h>
+#include <sys/stat.h>
+#import "authpack.h"
+```
 <a name="4.5"></a>
 ### 4.5 播放器接入
 <a name="4.5.1"></a>
