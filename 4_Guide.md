@@ -626,6 +626,7 @@ UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发�
 
 ##### 4.4.3.1 faceunity SDK 鉴权文件
 authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@ucloud.cn](mailto:sdk_spt@ucloud.cn)或联系客服、客户经理索取。
+如果动态贴纸没有效果,同时控制台打印YOUR FACEUNITY LICENSE HAS EXPIRED!--证书到期,也请发邮件至[spt_sdk@ucloud.cn](mailto:sdk_spt@ucloud.cn)或联系客服、客户经理索取新的SDK鉴权文件。
 
 <a name="4.4.3.2"></a>
 ##### 4.4.3.2 引入头文件
