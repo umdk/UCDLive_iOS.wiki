@@ -14,6 +14,7 @@
 - [x] H.264硬编码
 - [x] AAC 音频硬编码
 - [x] RMTP协议直播推流
+- [x] 连麦解决方案
 - [x] 提供基于GPUImage的美颜滤镜，并支持调节磨皮，美白，红润度
 - [x] 支持自定义滤镜
 - [x] 支持多分辨率设置
@@ -30,7 +31,6 @@
 - [x] 混音效果
 - [x] 前后置摄像头动态切换
 - [x] 在线API文档支持，提供 HeaderDoc 文档
-- [x] 连麦解决方案
 
 <a name="3"></a>
 # 3 开发准备
@@ -39,7 +39,7 @@
 ## 3.1 开发环境配置
 
 - Xcode、AppCode
-- 下载UCDLive SDK。
+- 下载[UCDLive SDK](https://github.com/umdk/UCDLive_iOS/tree/master/lib/Recorder)。
 
 <a name="3.2"></a>
 ## 3.2 设备 & 系统要求

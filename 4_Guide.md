@@ -41,8 +41,10 @@ git clone https://github.com/umdk/UCDLive_iOS.git --depth 1
 - lib/Recorder : 推流静态库和相关头文件
 - lib/libyuv* : libyuv库（需要连麦方案时才需接入）
 - lib/Agora : 声网SDK（需要连麦方案时才需接入）  
-- lib/FaceUnity faceunity SDK(包含相应的库和头文件)
-- lib/FUAPIDemoBar.framework(动态贴纸类型选择动态库)
+
+分支：  
+- lib/FaceUnity : faceunity SDK(包含相应的库和头文件)   
+- lib/FUAPIDemoBar.framework : 动态贴纸类型选择动态库
 
 
 <a name="4.1"></a>
@@ -120,18 +122,25 @@ git clone https://github.com/umdk/UCDLive_iOS.git --depth 1
 <a name="4.2.2"></a>
 #### 4.2.2 设置AccessKey，定义推流地址和播放地址
 
-demo中的推流地址仅供测试使用，如需更换推流域名地址，请[发邮件给我们](#6)进行授权，详情看ViewController.h  
+demo中的推流地址仅供测试使用，`AccessKey`用于推流鉴权，当前的`publish3-key`，相应的推流地址为 `rtmp://demo.push.ucloud.com.cn/live/%@`，仅供测试使用，如需更换推流域名，请[提交工单](7_Feedback)申请配置。详情看UCDLiveDemoHeader.h  
 
 ```
 #define AccessKey @"publish3-key"
 
-推流地址  
-#define RecordDomain(id) [NSString stringWithFormat:@"rtmp://publish3.cdn.ucloud.com.cn/ucloud/%@", id]; 
+//****************测试线路1****************
+#define RecordDomainOne @"rtmp://demo.push.ucloud.com.cn/live/%@";
+//【推荐】使用http-flv作为直播播放必须设置urltype为UrlTypeLive，详见PlayerManager.m
+#define PlayDomainOne @"http://demo.pull.ucloud.com.cn/live/%@.flv";
+//#define PlayDomainOne @"rtmp://demo.pull.ucloud.com.cn/live/%@";
+//#define PlayDomainOne @"http://demo.hls.ucloud.com.cn/live/%@/playlist.m3u8";
 
-//播放地址，支持http-flv、RTMP、hls播放  
-#define PlayDomain(id) [NSString stringWithFormat:@"http://vlive3.rtmp.cdn.ucloud.com.cn/ucloud/%@.flv", id];  
-//#define PlayDomain(id) [NSString stringWithFormat:@"rtmp://vlive3.rtmp.cdn.ucloud.com.cn/ucloud/%@", id];  
-//#define PlayDomain(id) [NSString stringWithFormat:@"http://vlive3.hls.cdn.ucloud.com.cn/ucloud/%@/playlist.m3u8", id];
+
+//****************测试线路2****************
+#define RecordDomainTwo @"rtmp://publish3.usmtd.ucloud.com.cn/live/%@";
+//【推荐】使用http-flv作为直播播放必须设置urltype为UrlTypeLive，详见PlayerManager.m
+#define PlayDomainTwo @"http://rtmp3.usmtd.ucloud.com.cn/live/%@.flv";
+//#define PlayDomainTwo @"rtmp://rtmp3.usmtd.ucloud.com.cn/live/%@";
+//#define PlayDomainTwo @"http://hls3.usmtd.ucloud.com.cn/live/%@/playlist.m3u8";
 ```
 
 相关配置详见[https://docs.ucloud.cn/storage_cdn/ucdn/live\_stream](https://docs.ucloud.cn/storage_cdn/ucdn/live_stream)
@@ -249,7 +258,7 @@ demo中的推流地址仅供测试使用，如需更换推流域名地址，请[
 <a name="4.3"></a>
 ### 4.3 连麦解决方案
 
-连麦解决方案是利用自身SDK采集音视频数据，通过声网SDK进行数据传输连麦，再通过自身SDK进行RTMP传输的，这里的连麦的意思是双方数据交互通信，而常用于常用直播APP的连麦是包括观众的观看的，所以还必须包括RTMP转发连麦数据。
+连麦解决方案是利用自身SDK采集音视频数据，通过声网SDK进行数据传输连麦，再通过自身SDK进行RTMP传输的，这里的连麦的意思是双方数据交互通信，而常用于直播APP的连麦是包括观众的观看的，所以还必须包括RTMP转发连麦数据。
 
 连麦需要两至三台设备来做测试，两台设备作为主播与副主播做数据交互，一台作为观众；
 

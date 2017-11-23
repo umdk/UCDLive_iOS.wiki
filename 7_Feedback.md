@@ -17,5 +17,13 @@
 | 操作路径  | 经过了什么样的操作出现所述的问题                     |
 | 附 件   | 文本形式控制台log、crash报告、其他辅助信息（推流界面截屏或其他） |
 
+
+<a name="7.1"></a>
+### 提交工单
+
+提交工单，配置推流域名对应的accesskey: https://accountv2.ucloud.cn/work_ticket
+
+<img src="screenshot/work_ticket.png" width = "75%" height = "75%" alt="work_ticket" />
+
 [3]: https://github.com/umdk/UCDLive_Android/issues
 [4]: mailto:sdk_spt@ucloud.cn
