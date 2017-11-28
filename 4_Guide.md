@@ -611,6 +611,8 @@ UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发�
     }
 
 
+声网相关[API](https://document.agora.io/cn/1.13/api/live_video_ios.html#sharedenginewithappid)可自行查看修改
+
 <a name="4.4"></a>
 ### 4.4 faceunity集成
 <a name="4.4.1"></a>
