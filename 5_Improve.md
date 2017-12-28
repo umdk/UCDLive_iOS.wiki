@@ -157,3 +157,27 @@ UCloudGPUImagePhotoFilter *photoFilter = [[UCloudGPUImagePhotoFilter alloc]initW
 - lastLogFileName: 最近的日志文件名
 - logFileSize: 每个日志文件的大小，每个日志文件如若达到该大小将会进行一次压缩保存，减少沙盒使用量，默认1M
 - logFilesMaxSize: 日志文件夹大小，超过会清理日志，默认20M
+
+
+<a name="5.7"></a>
+## 5.7 音频降噪
+
+SDK v1.8.1版本加入  
+nosieSuppressLevel  
+SDK支持对采集的声音进行降噪处理, 所谓降噪是指是对麦克风采集的声音进行处理, 将采集到的背景噪声过滤掉, 使主播的声音更清晰。
+
+支持4档不同强度的噪声抑制,可以根据具体场景选择对应等级：   
+* 在室内安静条件下可以选择比较温和的方式  
+* 在嘈杂一点的环境中选择比较高效的方式.
+
+默认UCloudAudioNoiseSuppressMedium;
+
+| 状态枚举    | 描述                     |
+| ---        | ---                      |
+| UCloudAudioNoiseSuppressOff       | 关闭           |
+| UCloudAudioNoiseSuppressLow |  温和    |
+| UCloudAudioNoiseSuppressMedium    | 中等 |
+| UCloudAudioNoiseSuppressHigh | 高效 |
+| UCloudAudioNoiseSuppressVeryHigh | 激进 |
+
+注：设置UCloudAudioNoiseSuppressOff为关闭噪声抑制
