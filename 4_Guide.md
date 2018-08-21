@@ -21,6 +21,7 @@
     - 4.5 [播放器接入](#4.5)
     	- [引入静态库](#4.5.1)
     	- [集成播放器](#4.5.2)
+
 	
 
 <a name="4"></a>
@@ -821,15 +822,15 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
 <a name="4.4.2.2"></a>
 ##### 4.4.2.2 开始播放直播流
 ```
-	self.mediaPlayer = [UCloudMediaPlayer ucloudMediaPlayer];
-    
+    self.mediaPlayer = [UCloudMediaPlayer ucloudMediaPlayer];
+    self.mediaPlayer.videoToolboxEnabled = NO;//默认开启了videoToolbox，如果关闭的话设置NO
     if ([_playUrl.pathExtension hasSuffix:@"m3u8"]) {
         //HLS如果对累积延时没要求，建议把setCachedDuration设置为0(即关闭消除累积延时功能)，这样播放过程中卡顿率会更低
         _mediaPlayer.cachedDuration = 0;
         _mediaPlayer.bufferDuration = 3000;
     } else {
-        _mediaPlayer.cachedDuration = 3000;
-        _mediaPlayer.bufferDuration = 3000;
+        _mediaPlayer.cachedDuration = 0;
+        _mediaPlayer.bufferDuration = 0;
     }
     
     [self.mediaPlayer showMediaPlayer:_playUrl
@@ -850,18 +851,19 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
 
 ##### 4.4.2.4 重启播放器
 ```
-	[self.mediaPlayer.player.view removeFromSuperview];
+    [self.mediaPlayer.player.view removeFromSuperview];
     [self.mediaPlayer.player shutdown];
     self.mediaPlayer = nil;
     
     self.mediaPlayer = [UCloudMediaPlayer ucloudMediaPlayer];
+    self.mediaPlayer.videoToolboxEnabled = NO;//默认开启了videoToolbox，如果关闭的话设置NO
     if ([_playUrl.pathExtension hasSuffix:@"m3u8"]) {
         //HLS如果对累积延时没要求，建议把setCachedDuration设置为0(即关闭消除累积延时功能)，这样播放过程中卡顿率会更低
         _mediaPlayer.cachedDuration = 0;
         _mediaPlayer.bufferDuration = 3000;
     } else {
-        _mediaPlayer.cachedDuration = 3000;
-        _mediaPlayer.bufferDuration = 3000;
+        _mediaPlayer.cachedDuration = 0;
+        _mediaPlayer.bufferDuration = 0;
     }
     
     [self.mediaPlayer showMediaPlayer:_playUrl
@@ -871,4 +873,47 @@ authpack.h文件是SDK鉴权文件,索取鉴权文件,请发邮件至[spt_sdk@uc
                            completion:^(NSInteger defaultNum, NSArray *data) {
                                //在此可以控制UI布局
                            }];
+```
+##### 4.4.2.5 直播播放需要的注意的问题
+             直播播放的过程中如果切换前后台会出现，播放画面卡顿的情况，为结局这个问题，当进入后台的时候做了断流处理，进入前台是重新拉 
+             流
+```
+-(void) applicationDidEnterBackground
+{
+    UIApplication*  app =    [UIApplication sharedApplication];
+    _bgTask = [app beginBackgroundTaskWithExpirationHandler:^{
+       
+        dispatch_async(dispatch_get_main_queue(), ^{
+            
+            if (_bgTask != UIBackgroundTaskInvalid) {
+                [[UIApplication sharedApplication] endBackgroundTask:_bgTask];
+                _bgTask = UIBackgroundTaskInvalid;;
+            }
+        });
+    }];
+    
+    if (_bgTask == UIBackgroundTaskInvalid) {
+        NSLog(@"failed to start background task!");
+    }
+    
+    [self showLastVideoFrame];//保留最后一帧画面
+    [self.mediaPlayer.player.view removeFromSuperview];
+    [self.mediaPlayer.player shutdown];
+    self.mediaPlayer = nil;
+    
+}
+//因为进入后台后线程马上就停止工作，为了进入后台完成断流的工作，我们向系统后台申请了完成断流的_bgTask任务，完成任务，线程才停止工作
+//结束_bgTask任务
+-(void) applicationWillEnterForeground
+{
+    if (_bgTask!=UIBackgroundTaskInvalid) {
+        [[UIApplication sharedApplication] endBackgroundTask:_bgTask];
+        _bgTask = UIBackgroundTaskInvalid;
+    }
+    NSLog(@"******back to Forground");
+    [self buildMediaPlayer:_playUrl];
+    _retryConnectNumber = 3;
+    
+}
+//如果进入前台时还没有结束_bgTask任务，我们先结束这个任务再进行重新拉流的工作
 ```
