@@ -112,7 +112,7 @@ git clone https://github.com/umdk/UCDLive_iOS.git --depth 1
 <a name="4.2"></a>
 ### 4.2 推流库集成
 
-<a name="2.4.1"></a>
+<a name="4.2.1"></a>
 #### 4.2.1 添加头文件到需要使用SDK的文件中
 ```
 #import "CameraServer.h"
@@ -121,38 +121,9 @@ git clone https://github.com/umdk/UCDLive_iOS.git --depth 1
 ```
 
 <a name="4.2.2"></a>
-#### 4.2.2 设置AccessKey，定义推流地址和播放地址
-
-demo中的推流地址仅供测试使用，`AccessKey`用于推流鉴权，当前的`publish3-key`，相应的推流地址为 `rtmp://demo.push.ucloud.com.cn/live/%@`，仅供测试使用，如需更换推流域名，请[提交工单](7_Feedback)申请配置。详情看UCDLiveDemoHeader.h  
+#### 4.2.2 启动推流及状态回调处理
 
 ```
-#define AccessKey @"publish3-key"
-
-//****************测试线路1****************
-#define RecordDomainOne @"rtmp://demo.push.ucloud.com.cn/live/%@";
-//【推荐】使用http-flv作为直播播放必须设置urltype为UrlTypeLive，详见PlayerManager.m
-#define PlayDomainOne @"http://demo.pull.ucloud.com.cn/live/%@.flv";
-//#define PlayDomainOne @"rtmp://demo.pull.ucloud.com.cn/live/%@";
-//#define PlayDomainOne @"http://demo.hls.ucloud.com.cn/live/%@/playlist.m3u8";
-
-
-//****************测试线路2****************
-#define RecordDomainTwo @"rtmp://publish3.usmtd.ucloud.com.cn/live/%@";
-//【推荐】使用http-flv作为直播播放必须设置urltype为UrlTypeLive，详见PlayerManager.m
-#define PlayDomainTwo @"http://rtmp3.usmtd.ucloud.com.cn/live/%@.flv";
-//#define PlayDomainTwo @"rtmp://rtmp3.usmtd.ucloud.com.cn/live/%@";
-//#define PlayDomainTwo @"http://hls3.usmtd.ucloud.com.cn/live/%@/playlist.m3u8";
-```
-
-相关配置详见[https://docs.ucloud.cn/storage_cdn/ucdn/live\_stream](https://docs.ucloud.cn/storage_cdn/ucdn/live_stream)
-
-<a name="4.2.3"></a>
-#### 4.2.3 启动推流及状态回调处理
-
-```
-//配置SDK推流鉴权Key
-[[CameraServer server] setSecretKey:AccessKey];
-
 //配置推流地址、美颜滤镜
 [[CameraServer server] configureCameraWithOutputUrl:path filter:originalFilters messageCallBack:^(UCloudCameraCode code, NSInteger arg1, NSInteger arg2, id data) {
                                             
@@ -244,8 +215,8 @@ demo中的推流地址仅供测试使用，`AccessKey`用于推流鉴权，当�
 }
 ```
 
-<a name="4.2.4"></a>
-#### 4.2.4 关闭采集推流
+<a name="4.2.3"></a>
+#### 4.2.3 关闭采集推流
 ```
 	[[CameraServer server] shutdown:^{
         if (weakSelf.videoView)
@@ -289,7 +260,7 @@ demo中的推流地址仅供测试使用，`AccessKey`用于推流鉴权，当�
 
 ##### 4.3.3.1 相关ID
 
-UCDLiveDemoHeader.h文件中，RTMP推流AccessKey以及连麦RTCAPPid，请发邮件至[spt_sdk@ucloud.cn](mailto:sdk_spt@ucloud.cn)或联系客服、客户经理索取。
+UCDLiveDemoHeader.h文件中
 
 ##### 4.3.3.2 推流设置
 采集和推流设置请查看[推流库集成](#4.2)
